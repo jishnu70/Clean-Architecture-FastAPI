@@ -40,8 +40,8 @@ This project follows **Clean Architecture** principles with clear separation bet
 
 ### Prerequisites
 
-- Python 3.8+
-- PostgreSQL database
+- Python 3.11+
+- SQLite database
 - Docker (optional)
 
 ### Environment Setup
