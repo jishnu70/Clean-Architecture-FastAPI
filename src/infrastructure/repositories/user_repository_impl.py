@@ -21,7 +21,7 @@ class UserRepositoryImpl(UserRepository):
     def save_user(self, user: User)->User:
         db_user = UserModel(
             username=user.username,
-            password=user.hashed_password,
+            hashed_password=user.hashed_password,
             is_active=user.is_active
         )
         self.db.add(db_user)

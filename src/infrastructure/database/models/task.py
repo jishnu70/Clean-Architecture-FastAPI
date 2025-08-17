@@ -13,4 +13,4 @@ class TaskModel(Base_Model):
     user_id: Mapped[str] = mapped_column(String, ForeignKey("users.id", ondelete="cascade"))
     is_completed: Mapped[bool] = mapped_column(Boolean, default=False)
 
-    owner = relationship("User", back_populates="tasks")
+    owner = relationship("UserModel", back_populates="tasks")

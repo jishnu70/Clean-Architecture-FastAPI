@@ -10,3 +10,4 @@ wheels/
 .venv
 req.txt
 .env
+*.db

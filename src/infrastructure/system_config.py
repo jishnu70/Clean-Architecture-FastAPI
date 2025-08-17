@@ -10,8 +10,3 @@ class SystemConfig(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 config = SystemConfig()
-def get_config():
-    if config is None:
-        global config
-        config = SystemConfig()
-    return config

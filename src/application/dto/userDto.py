@@ -20,4 +20,12 @@ class UserLoginDTO(BaseModel):
 
 class LoginResponseDTO(BaseModel):
     access_token: str
-    type: str = "Bearer"
+    type: str = "bearer"
+
+class UserCredentialsDTO(BaseModel):
+    id: str
+    username: str
+    is_active: bool
+
+class RegisterResponseDTO(UserCredentialsDTO):
+    account_status: str = "New user created"

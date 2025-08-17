@@ -1,4 +1,4 @@
-# src/infrastructure/security/jwt_service.py
+# src/infrastructure/services/auth_service_impl.py
 
 import jwt
 from datetime import datetime, timedelta, timezone
@@ -15,7 +15,7 @@ class AuthServiceImpl(AuthService):
     def create_access_token(self, user_data: User)->str:
         expire = datetime.now(timezone.utc) + timedelta(minutes=self.expires_minutes)
         payload = {
-            "sub": user_data.id,
+            "sub": str(user_data.id),
             "username": user_data.username,
             "exp": expire
         }
@@ -23,7 +23,7 @@ class AuthServiceImpl(AuthService):
 
     def verify_token(self, token: str) -> tuple[str, str]:
         try:
-            payload = jwt.decode(token, self.secret_key, algorithm=self.algorithm)
+            payload = jwt.decode(token, self.secret_key, algorithms=[self.algorithm])
             user_id: str = payload.get("sub")
             username: str = payload.get("username")
             return (user_id, username)

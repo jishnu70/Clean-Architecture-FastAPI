@@ -19,3 +19,7 @@ class UserInvalidCredentials(Exception):
 class UserInvalidToken(Exception):
     """Invalid jwt token from the user"""
     pass
+
+class UserCreationError(Exception):
+    """Error creating User or DB failed to generate ID to User"""
+    pass

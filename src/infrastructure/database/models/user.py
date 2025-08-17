@@ -13,4 +13,4 @@ class UserModel(Base_Model):
     hashed_password: Mapped[str] = mapped_column(String)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 
-    tasks = relationship("Task", back_populates="owner", cascade="all, delete-orphans")
+    tasks = relationship("TaskModel", back_populates="owner", cascade="all, delete, delete-orphan")
